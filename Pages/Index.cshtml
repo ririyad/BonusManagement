@@ -1,10 +1,37 @@
-﻿@page
+@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="hero-shell mb-4">
+    <p class="hero-kicker">People and rewards workspace</p>
+    <h1 class="display-6 mb-3">Keep compensation workflows clear and fast.</h1>
+    <p class="mb-4">Manage employees, preview bonus impact, and keep payout history auditable in one place.</p>
+    <div class="d-flex flex-wrap gap-2">
+        <a asp-page="/Employees/Index" class="btn btn-primary">Manage Employees</a>
+        <a asp-page="/Bonuses/Apply" class="btn btn-outline-primary">Apply Bonus</a>
+        <a asp-page="/Bonuses/Index" class="btn btn-outline-primary">View Bonus History</a>
+    </div>
+</section>
+
+<section class="row g-3">
+    <div class="col-md-4">
+        <article class="insight-card">
+            <h2 class="h5">Inline employee updates</h2>
+            <p>Edit employee records directly in the list and save without leaving context.</p>
+        </article>
+    </div>
+    <div class="col-md-4">
+        <article class="insight-card">
+            <h2 class="h5">Guided bonus preview</h2>
+            <p>Simulate the affected employees and total payout before applying any bonus.</p>
+        </article>
+    </div>
+    <div class="col-md-4">
+        <article class="insight-card">
+            <h2 class="h5">Traceable history</h2>
+            <p>Review every applied bonus with target scope, value, and total amount impact.</p>
+        </article>
+    </div>
+</section>
