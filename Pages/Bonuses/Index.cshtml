@@ -1,0 +1,54 @@
+@page
+@using BonusManagement.Models
+@model BonusManagement.Pages.Bonuses.IndexModel
+@{
+    ViewData["Title"] = "Bonus History";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Bonus History</h1>
+    <a asp-page="Apply" class="btn btn-primary">Apply New Bonus</a>
+</div>
+
+@if (!Model.Bonuses.Any())
+{
+    <div class="alert alert-info" role="alert">
+        No bonuses have been applied yet.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Applied Date</th>
+                    <th>Target</th>
+                    <th>Type</th>
+                    <th class="text-end">Value</th>
+                    <th class="text-end">Affected</th>
+                    <th class="text-end">Total Amount</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var bonus in Model.Bonuses)
+                {
+                    <tr>
+                        <td>@bonus.AppliedDate.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>@bonus.Target</td>
+                        <td>@bonus.BonusType</td>
+                        <td class="text-end">
+                            @(bonus.BonusType == BonusType.Percentage
+                                ? $"{bonus.BonusValue:0.##}%"
+                                : bonus.BonusValue.ToString("C"))
+                        </td>
+                        <td class="text-end">@bonus.AffectedEmployees</td>
+                        <td class="text-end">@bonus.TotalAmount.ToString("C")</td>
+                        <td>@(string.IsNullOrWhiteSpace(bonus.Description) ? "-" : bonus.Description)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

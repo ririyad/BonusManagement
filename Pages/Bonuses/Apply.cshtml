@@ -1,0 +1,153 @@
+@page
+@using BonusManagement.Models
+@model BonusManagement.Pages.Bonuses.ApplyModel
+@{
+    ViewData["Title"] = "Apply Bonus";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Apply Bonus</h1>
+    <a asp-page="Index" class="btn btn-outline-secondary">View History</a>
+</div>
+
+@if (TempData["SuccessMessage"] is string successMessage)
+{
+    <div class="alert alert-success" role="alert">
+        @successMessage
+    </div>
+}
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card">
+            <div class="card-body">
+                <form method="post" novalidate>
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label class="form-label d-block">Apply To</label>
+                        <div class="form-check">
+                            <input asp-for="Input.TargetScope" class="form-check-input" type="radio" value="@ApplyModel.BonusTargetScope.Employee" id="scopeEmployee" />
+                            <label class="form-check-label" for="scopeEmployee">Individual employee</label>
+                        </div>
+                        <div class="form-check">
+                            <input asp-for="Input.TargetScope" class="form-check-input" type="radio" value="@ApplyModel.BonusTargetScope.Department" id="scopeDepartment" />
+                            <label class="form-check-label" for="scopeDepartment">Department</label>
+                        </div>
+                        <div class="form-check">
+                            <input asp-for="Input.TargetScope" class="form-check-input" type="radio" value="@ApplyModel.BonusTargetScope.All" id="scopeAll" />
+                            <label class="form-check-label" for="scopeAll">All employees</label>
+                        </div>
+                        <span asp-validation-for="Input.TargetScope" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.EmployeeId" class="form-label">Employee</label>
+                        <select asp-for="Input.EmployeeId" class="form-select">
+                            <option value="">Select employee</option>
+                            @foreach (var employee in Model.EmployeeOptions)
+                            {
+                                <option value="@employee.EmployeeId">@employee.Name</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Input.EmployeeId" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.Department" class="form-label">Department</label>
+                        <select asp-for="Input.Department" class="form-select">
+                            <option value="">Select department</option>
+                            @foreach (var department in Model.DepartmentOptions)
+                            {
+                                <option value="@department">@department</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Input.Department" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label d-block">Bonus Type</label>
+                        <div class="form-check">
+                            <input asp-for="Input.BonusType" class="form-check-input" type="radio" value="@BonusType.Percentage" id="bonusPercentage" />
+                            <label class="form-check-label" for="bonusPercentage">Percentage</label>
+                        </div>
+                        <div class="form-check">
+                            <input asp-for="Input.BonusType" class="form-check-input" type="radio" value="@BonusType.Fixed" id="bonusFixed" />
+                            <label class="form-check-label" for="bonusFixed">Fixed amount</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.BonusValue" class="form-label">Bonus Value</label>
+                        <input asp-for="Input.BonusValue" class="form-control" />
+                        <span asp-validation-for="Input.BonusValue" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.Description" class="form-label">Description</label>
+                        <textarea asp-for="Input.Description" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="Input.Description" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" asp-page-handler="Preview" class="btn btn-outline-primary">Preview</button>
+                        <button type="submit" asp-page-handler="Apply" class="btn btn-primary">Apply Bonus</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5 mb-3">Affected Employees Preview</h2>
+
+                @if (!Model.HasPreview)
+                {
+                    <p class="text-muted mb-0">Run a preview to see affected employees and calculated bonus amounts.</p>
+                }
+                else if (!Model.PreviewItems.Any())
+                {
+                    <p class="text-muted mb-0">No employees matched the current selection.</p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th class="text-end">Base Salary</th>
+                                    <th class="text-end">Bonus Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.PreviewItems)
+                                {
+                                    <tr>
+                                        <td>@item.Name</td>
+                                        <td>@item.Department</td>
+                                        <td class="text-end">@item.BaseSalary.ToString("C")</td>
+                                        <td class="text-end">@item.BonusAmount.ToString("C")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th colspan="3" class="text-end">Total Bonus</th>
+                                    <th class="text-end">@Model.PreviewTotalAmount.ToString("C")</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
