@@ -9,7 +9,15 @@ public static class DbInitializer
     {
         await using var context = serviceProvider.GetRequiredService<ApplicationDbContext>();
 
-        await context.Database.MigrateAsync();
+        await SeedAsync(context, applyMigrations: true);
+    }
+
+    public static async Task SeedAsync(ApplicationDbContext context, bool applyMigrations)
+    {
+        if (applyMigrations)
+        {
+            await context.Database.MigrateAsync();
+        }
 
         if (await context.Employees.AnyAsync())
         {
