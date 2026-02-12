@@ -1,0 +1,59 @@
+@page
+@model BonusManagement.Pages.Employees.CreateModel
+@{
+    ViewData["Title"] = "Create Employee";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-6">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="h3 mb-0">Create Employee</h1>
+            <a asp-page="Index" class="btn btn-outline-secondary">Back to List</a>
+        </div>
+
+        <form method="post" novalidate>
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Employee.Name" class="form-label"></label>
+                <input asp-for="Employee.Name" class="form-control" />
+                <span asp-validation-for="Employee.Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Employee.Department" class="form-label"></label>
+                <input asp-for="Employee.Department" class="form-control" />
+                <span asp-validation-for="Employee.Department" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Employee.Position" class="form-label"></label>
+                <input asp-for="Employee.Position" class="form-control" />
+                <span asp-validation-for="Employee.Position" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Employee.BaseSalary" class="form-label"></label>
+                <input asp-for="Employee.BaseSalary" class="form-control" />
+                <span asp-validation-for="Employee.BaseSalary" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Employee.HireDate" class="form-label"></label>
+                <input asp-for="Employee.HireDate" class="form-control" />
+                <span asp-validation-for="Employee.HireDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-check mb-3">
+                <input asp-for="Employee.IsActive" class="form-check-input" />
+                <label asp-for="Employee.IsActive" class="form-check-label"></label>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Create Employee</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
