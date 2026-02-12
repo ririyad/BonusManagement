@@ -16,6 +16,13 @@
     </div>
 }
 
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger" role="alert">
+        Please fix the highlighted fields and try again.
+    </div>
+}
+
 @if (!Model.Employees.Any())
 {
     <div class="alert alert-info" role="alert">
@@ -40,30 +47,81 @@ else
             <tbody>
                 @foreach (var employee in Model.Employees)
                 {
+                    var isEditing = Model.EditingEmployeeId == employee.EmployeeId;
+                    var rowFormId = $"inline-edit-{employee.EmployeeId}";
+
                     <tr>
-                        <td>@employee.Name</td>
-                        <td>@employee.Department</td>
-                        <td>@employee.Position</td>
-                        <td class="text-end">@employee.BaseSalary.ToString("C")</td>
-                        <td>@employee.HireDate.ToString("yyyy-MM-dd")</td>
-                        <td>
-                            @if (employee.IsActive)
-                            {
-                                <span class="badge text-bg-success">Active</span>
-                            }
-                            else
-                            {
-                                <span class="badge text-bg-secondary">Inactive</span>
-                            }
-                        </td>
-                        <td class="text-end">
-                            <a asp-page="Details" asp-route-id="@employee.EmployeeId" class="btn btn-sm btn-outline-secondary">Details</a>
-                            <a asp-page="Edit" asp-route-id="@employee.EmployeeId" class="btn btn-sm btn-outline-primary">Edit</a>
-                            <a asp-page="Delete" asp-route-id="@employee.EmployeeId" class="btn btn-sm btn-outline-danger">Delete</a>
-                        </td>
+                        @if (isEditing)
+                        {
+                            <td>
+                                <input asp-for="EditableEmployee.Name" form="@rowFormId" class="form-control form-control-sm" />
+                                <span asp-validation-for="EditableEmployee.Name" class="text-danger"></span>
+                            </td>
+                            <td>
+                                <input asp-for="EditableEmployee.Department" form="@rowFormId" class="form-control form-control-sm" />
+                                <span asp-validation-for="EditableEmployee.Department" class="text-danger"></span>
+                            </td>
+                            <td>
+                                <input asp-for="EditableEmployee.Position" form="@rowFormId" class="form-control form-control-sm" />
+                                <span asp-validation-for="EditableEmployee.Position" class="text-danger"></span>
+                            </td>
+                            <td>
+                                <input asp-for="EditableEmployee.BaseSalary" form="@rowFormId" class="form-control form-control-sm text-end" />
+                                <span asp-validation-for="EditableEmployee.BaseSalary" class="text-danger"></span>
+                            </td>
+                            <td>
+                                <input asp-for="EditableEmployee.HireDate" form="@rowFormId" class="form-control form-control-sm" />
+                                <span asp-validation-for="EditableEmployee.HireDate" class="text-danger"></span>
+                            </td>
+                            <td>
+                                <div class="form-check">
+                                    <input asp-for="EditableEmployee.IsActive" form="@rowFormId" class="form-check-input" />
+                                    <label asp-for="EditableEmployee.IsActive" class="form-check-label"></label>
+                                </div>
+                            </td>
+                            <td class="text-end">
+                                <form id="@rowFormId" method="post" asp-page-handler="Save" class="d-inline">
+                                    <input asp-for="EditableEmployee.EmployeeId" type="hidden" />
+                                    <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                                </form>
+                                <form method="post" asp-page-handler="Cancel" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-secondary">Cancel</button>
+                                </form>
+                            </td>
+                        }
+                        else
+                        {
+                            <td>@employee.Name</td>
+                            <td>@employee.Department</td>
+                            <td>@employee.Position</td>
+                            <td class="text-end">@employee.BaseSalary.ToString("C")</td>
+                            <td>@employee.HireDate.ToString("yyyy-MM-dd")</td>
+                            <td>
+                                @if (employee.IsActive)
+                                {
+                                    <span class="badge text-bg-success">Active</span>
+                                }
+                                else
+                                {
+                                    <span class="badge text-bg-secondary">Inactive</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <a asp-page="Details" asp-route-id="@employee.EmployeeId" class="btn btn-sm btn-outline-secondary">Details</a>
+                                <form method="post" asp-page-handler="Edit" class="d-inline">
+                                    <input type="hidden" name="id" value="@employee.EmployeeId" />
+                                    <button type="submit" class="btn btn-sm btn-outline-primary">Edit</button>
+                                </form>
+                                <a asp-page="Delete" asp-route-id="@employee.EmployeeId" class="btn btn-sm btn-outline-danger">Delete</a>
+                            </td>
+                        }
                     </tr>
                 }
             </tbody>
         </table>
     </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
 }
