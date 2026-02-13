@@ -1,0 +1,117 @@
+@page
+@using BonusManagement.Models
+@model BonusManagement.Pages.SearchModel
+@{
+    ViewData["Title"] = "Search";
+}
+
+<section class="content-card mb-4">
+    <h1 class="h3 mb-2">Full-text Search</h1>
+    <p class="text-muted mb-3">Search across employees and bonuses by name, department, role, and bonus description.</p>
+
+    <form method="get" class="row g-2 align-items-center" role="search">
+        <div class="col-md-9">
+            <input type="search" name="q" value="@Model.Query" class="form-control" placeholder="Try: engineering manager performance" aria-label="Search employees and bonuses" />
+        </div>
+        <div class="col-md-3 d-grid">
+            <button type="submit" class="btn btn-primary">Search</button>
+        </div>
+    </form>
+</section>
+
+@if (Model.UsedFallbackForNoMatches)
+{
+    <div class="alert alert-warning" role="alert">
+        No results matched "@Model.Query". Showing the default all list.
+    </div>
+}
+else if (Model.ShowingDefaultResults)
+{
+    <div class="alert alert-info" role="alert">
+        Showing the default all list. Enter one or more keywords to narrow the results.
+    </div>
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    @if (Model.ShowingDefaultResults)
+    {
+        <h2 class="h5 mb-0">All Employees and Bonuses</h2>
+    }
+    else
+    {
+        <h2 class="h5 mb-0">Results for "@Model.Query"</h2>
+    }
+    <span class="search-pill">@Model.TotalResults result(s)</span>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-6">
+        <section class="content-card search-result-card h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="h5 mb-0">Employees</h3>
+                <span class="search-pill">@Model.EmployeeResults.Count</span>
+            </div>
+
+            @if (!Model.EmployeeResults.Any())
+            {
+                <p class="text-muted mb-0">No employees matched your search.</p>
+            }
+            else
+            {
+                <ul class="search-list">
+                    @foreach (var employee in Model.EmployeeResults)
+                    {
+                        <li class="search-list-item">
+                            <div>
+                                <a asp-page="/Employees/Details" asp-route-id="@employee.EmployeeId" class="search-title">@employee.Name</a>
+                                <p class="search-meta mb-0">@employee.Position - @employee.Department</p>
+                            </div>
+                            @if (employee.IsActive)
+                            {
+                                <span class="badge text-bg-success">Active</span>
+                            }
+                            else
+                            {
+                                <span class="badge text-bg-secondary">Inactive</span>
+                            }
+                        </li>
+                    }
+                </ul>
+            }
+        </section>
+    </div>
+
+    <div class="col-lg-6">
+        <section class="content-card search-result-card h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="h5 mb-0">Bonuses</h3>
+                <span class="search-pill">@Model.BonusResults.Count</span>
+            </div>
+
+            @if (!Model.BonusResults.Any())
+            {
+                <p class="text-muted mb-0">No bonuses matched your search.</p>
+            }
+            else
+            {
+                <ul class="search-list">
+                    @foreach (var bonus in Model.BonusResults)
+                    {
+                        <li class="search-list-item">
+                            <div>
+                                <a asp-page="/Bonuses/Index" class="search-title">@bonus.Target</a>
+                                <p class="search-meta mb-0">
+                                    @(bonus.BonusType == BonusType.Percentage
+                                        ? $"{bonus.BonusValue:0.##}%"
+                                        : bonus.BonusValue.ToString("C"))
+                                    - @bonus.AppliedDate.ToLocalTime().ToString("yyyy-MM-dd HH:mm")
+                                </p>
+                                <p class="text-muted mb-0">@(string.IsNullOrWhiteSpace(bonus.Description) ? "No description provided." : bonus.Description)</p>
+                            </div>
+                        </li>
+                    }
+                </ul>
+            }
+        </section>
+    </div>
+</div>

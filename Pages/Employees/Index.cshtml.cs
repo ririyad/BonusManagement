@@ -1,11 +1,13 @@
 using BonusManagement.Data;
 using BonusManagement.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 
 namespace BonusManagement.Pages.Employees;
 
+[Authorize(Policy = "CanManageEmployees")]
 public class IndexModel(ApplicationDbContext context) : PageModel
 {
     public IList<Employee> Employees { get; private set; } = new List<Employee>();

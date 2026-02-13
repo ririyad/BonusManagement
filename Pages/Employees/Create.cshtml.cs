@@ -1,10 +1,12 @@
 using BonusManagement.Data;
 using BonusManagement.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace BonusManagement.Pages.Employees;
 
+[Authorize(Policy = "CanManageEmployees")]
 public class CreateModel(ApplicationDbContext context) : PageModel
 {
     [BindProperty]

@@ -1,10 +1,12 @@
 using BonusManagement.Data;
 using BonusManagement.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 
 namespace BonusManagement.Pages.Bonuses;
 
+[Authorize]
 public class IndexModel(ApplicationDbContext context) : PageModel
 {
     public IReadOnlyList<BonusHistoryItem> Bonuses { get; private set; } = [];

@@ -1,11 +1,13 @@
 using BonusManagement.Data;
 using BonusManagement.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 
 namespace BonusManagement.Pages.Employees;
 
+[Authorize(Policy = "CanManageEmployees")]
 public class EditModel(ApplicationDbContext context) : PageModel
 {
     [BindProperty]
